@@ -1,0 +1,157 @@
+# MTech-Level Fake News Detection System Configuration
+
+project:
+  name: "Advanced Fake News Detection System"
+  version: "2.0.0"
+  description: "Multi-model ensemble with explainable AI"
+  author: "MTech Research Project"
+
+data:
+  raw_dir: "data/raw"
+  processed_dir: "data/processed"
+  liar_train: "data/raw/Lair/train.tsv"
+  liar_test: "data/raw/Lair/test.tsv"
+  liar_valid: "data/raw/Lair/valid.tsv"
+  fakenewsnet_path: "data/raw/FakeNewsNet/dataset.csv"
+  test_size: 0.2
+  validation_size: 0.1
+  random_state: 42
+  max_length: 512  # For transformer models
+
+models:
+  # Model selection - Using LSTM (trained and ready!)
+  use_models:
+    - "lstm"         # BiLSTM baseline (83.56% accuracy)
+    # - "distilbert"   # Transformer (optional - requires training)
+    # - "bert_lora"      # LoRA BERT (optional)
+    # - "distilbert_lora" # LoRA DistilBERT (optional)
+    # - "bert"         # Full fine-tuning BERT (optional)
+    # - "roberta"      # Full fine-tuning RoBERTa (optional)
+  
+  # LoRA Configuration (Parameter-Efficient Fine-Tuning)
+  lora:
+    r: 8                    # Rank of LoRA matrices (4, 8, 16, 32)
+    alpha: 16               # Scaling factor (usually 2x rank)
+    dropout: 0.1            # LoRA dropout
+    target_modules:         # Which layers to apply LoRA
+      - "query"
+      - "value"
+  
+  # BERT Configuration
+  bert:
+    model_name: "bert-base-uncased"
+    num_labels: 2
+    hidden_dropout_prob: 0.1
+    max_length: 512
+  
+  # RoBERTa Configuration
+  roberta:
+    model_name: "roberta-base"
+    num_labels: 2
+    hidden_dropout_prob: 0.1
+    max_length: 512
+  
+  # DistilBERT Configuration
+  distilbert:
+    model_name: "distilbert-base-uncased"
+    num_labels: 2
+    dropout: 0.1
+    max_length: 512
+  
+  # BiLSTM Configuration
+  lstm:
+    vocab_size: 10000
+    embedding_dim: 300
+    hidden_dim: 256
+    num_layers: 2
+    bidirectional: true
+    dropout: 0.3
+    max_length: 128
+  
+  # Ensemble Configuration
+  ensemble:
+    method: "weighted_average"  # Options: voting, weighted_average, stacking
+    weights:
+      bert: 0.35
+      roberta: 0.35
+      distilbert: 0.20
+      lstm: 0.10
+
+training:
+  batch_size: 16
+  num_epochs: 10
+  learning_rate: 2.0e-5
+  weight_decay: 0.01
+  warmup_steps: 500
+  max_grad_norm: 1.0
+  early_stopping_patience: 3
+  
+  # Optimizer
+  optimizer: "adamw"  # Options: adam, adamw, sgd
+  
+  # Scheduler
+  scheduler: "linear"  # Options: linear, cosine, polynomial
+  
+  # Mixed Precision Training
+  use_fp16: true
+  
+  # Gradient Accumulation
+  gradient_accumulation_steps: 2
+
+evaluation:
+  metrics:
+    - "accuracy"
+    - "precision"
+    - "recall"
+    - "f1"
+    - "roc_auc"
+    - "confusion_matrix"
+  
+  cross_validation:
+    enabled: true
+    n_folds: 5
+    stratified: true
+
+explainability:
+  enabled: true
+  methods:
+    - "lime"
+    - "shap"
+    - "attention_weights"
+  num_samples_to_explain: 100
+  save_visualizations: true
+
+advanced_features:
+  stance_detection:
+    enabled: true
+    classes: ["agree", "disagree", "discuss", "unrelated"]
+  
+  source_credibility:
+    enabled: true
+    features: ["speaker", "party", "context", "history"]
+  
+  temporal_analysis:
+    enabled: true
+    time_windows: ["daily", "weekly", "monthly"]
+
+api:
+  host: "0.0.0.0"
+  port: 8000
+  reload: true
+  workers: 4
+
+logging:
+  level: "INFO"
+  format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
+  file: "logs/training.log"
+
+mlflow:
+  tracking_uri: "mlruns"
+  experiment_name: "fake_news_detection"
+  
+output:
+  models_dir: "models"
+  results_dir: "results"
+  visualizations_dir: "visualizations"
+  reports_dir: "reports"
+  logs_dir: "logs"

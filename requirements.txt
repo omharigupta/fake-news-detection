@@ -1,0 +1,51 @@
+# Core Deep Learning
+torch>=2.0.0
+torchvision>=0.15.0
+transformers>=4.30.0
+datasets>=2.14.0
+peft>=0.7.0  # For LoRA parameter-efficient fine-tuning
+
+# Traditional ML & Data Processing
+scikit-learn>=1.3.0
+pandas>=2.0.0
+numpy>=1.24.0
+
+# Visualization
+matplotlib>=3.7.0
+seaborn>=0.12.0
+plotly>=5.14.0
+wordcloud>=1.9.0
+
+# Explainable AI
+shap>=0.42.0
+lime>=0.2.0.1
+
+# NLP & Text Processing
+nltk>=3.8.0
+spacy>=3.6.0
+textblob>=0.17.0
+
+# Model Tracking & Experiment Management
+mlflow>=2.5.0
+tensorboard>=2.13.0
+
+# API & Web Framework
+fastapi>=0.100.0
+uvicorn>=0.23.0
+pydantic>=2.0.0
+streamlit>=1.25.0
+
+# Utilities
+tqdm>=4.65.0
+python-dotenv>=1.0.0
+pyyaml>=6.0
+requests>=2.31.0
+
+# Testing & Quality
+pytest>=7.4.0
+black>=23.7.0
+flake8>=6.0.0
+
+# Advanced Features
+optuna>=3.3.0  # Hyperparameter optimization
+wandb>=0.15.0  # Experiment tracking
